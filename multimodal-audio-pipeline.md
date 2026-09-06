@@ -1,21 +1,3 @@
----
-id: spec-multimodal-audio-pipeline
-title: Multimodal File Ingestion & Bidirectional Audio Pipeline
-type: specification
-version: 0.1.0
-status: active
-last_updated: 2026-09-06
-authors:
-  - Antigravity Pair Programmer
-  - Celso Fassoni
-tags:
-  - specification
-  - multimodal
-  - audio
-  - voice
-  - attachments
----
-
 # Multimodal File Ingestion & Bidirectional Audio Pipeline
 
 ## Overview
@@ -50,5 +32,5 @@ Files are encoded as standard base64 data URIs or multipart payloads per Hermes 
 - **No Local TTS:** Local text-to-speech synthesis is intentionally excluded; voice playback is driven strictly by Hermes audio streams.
 
 ## Related Concepts
-- [Data Model](../architecture/data-model.md)
-- [Responsive Layout](responsive-layout.md)
+- [Data Model](data-model)
+- [Responsive Layout](responsive-layout)

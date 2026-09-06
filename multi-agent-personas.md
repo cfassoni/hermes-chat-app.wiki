@@ -1,23 +1,3 @@
----
-id: arch-multi-agent-personas
-title: Multi-Agent Personas Architecture & Collaboration Topology
-type: architecture
-version: 1.0.0
-status: active
-last_updated: 2026-09-06
-authors:
-  - Antigravity Pair Programmer
-  - Celso Fassoni
-tags:
-  - okf
-  - architecture
-  - multi-agent
-  - personas
-  - governance
-  - antigravity
-  - claude-code
----
-
 # Multi-Agent Personas Architecture & Collaboration Topology
 
 ## 1. Executive Summary & Purpose
@@ -85,9 +65,9 @@ flowchart TD
 
 ### A. Shared Knowledge Graph (Single Source of Truth)
 Instead of passing sprawling conversational histories between agents, subagents synchronize state through atomic documentation files conforming to Google OKF:
-* Architecture and protocols live in [`documentation/specs/`](../specs/spec-001-hermes-chat-core.md).
-* Testing criteria live in [`documentation/testing/`](../testing/quality-and-testing-strategy.md).
-* Audit history lives in [`documentation/log.md`](../log.md).
+* Architecture and protocols live in [`documentation/specs/`](spec-001-hermes-chat-core).
+* Testing criteria live in [`documentation/testing/`](quality-and-testing-strategy).
+* Audit history lives in [`documentation/log.md`](log).
 
 ### B. Point-to-Point Messaging (`send_message`)
 In environments supporting direct messaging (e.g., Antigravity), agents communicate asynchronously using distinct conversation IDs:
@@ -123,5 +103,5 @@ Subagents performing risky or experimental modifications utilize isolated worksp
 
 - **[Project Guidelines (AGENTS.md)](https://github.com/cfassoni/hermes-chat-app/blob/main/AGENTS.md)**: Repository rules, Karpathy principles, American English mandate.
 - **[Persona Definitions Directory](https://github.com/cfassoni/hermes-chat-app/blob/main/.agents/personas/README.md)**: Individual persona specification files.
-- **[Knowledge Catalog (index.md)](../Home.md)**: Root catalog of all project specifications and concepts.
-- **[Audit Log (log.md)](../log.md)**: Chronological history of knowledge base updates.
+- **[Knowledge Catalog (index.md)](Home)**: Root catalog of all project specifications and concepts.
+- **[Audit Log (log.md)](log)**: Chronological history of knowledge base updates.

@@ -1,20 +1,3 @@
----
-id: spec-sse-streaming-protocol
-title: Hermes SSE Streaming Protocol & Event Parser
-type: specification
-version: 0.1.0
-status: active
-last_updated: 2026-09-06
-authors:
-  - Antigravity Pair Programmer
-  - Celso Fassoni
-tags:
-  - specification
-  - sse
-  - hermes-agent
-  - streaming
----
-
 # Hermes SSE Streaming Protocol & Event Parser
 
 ## Overview
@@ -35,5 +18,5 @@ The client interacts with `hermes-agent` using Server-Sent Events (SSE) over HTT
 - **Unexpected Disconnections:** If network terminates prematurely, the client preserves all partial tokens received to date and presents an inline `[Retry / Resume Generation]` button.
 
 ## Related Concepts
-- [System Topology](../architecture/system-topology.md)
-- [HITL Tool Execution](hitl-tool-execution.md)
+- [System Topology](system-topology)
+- [HITL Tool Execution](hitl-tool-execution)

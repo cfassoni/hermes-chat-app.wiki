@@ -1,22 +1,3 @@
----
-id: walkthrough-initial-specs
-title: Initial Architecture, Specifications & Design Walkthrough
-type: walkthrough
-version: 0.1.0
-status: active
-last_updated: 2026-09-06
-authors:
-  - Antigravity Pair Programmer
-  - Celso Fassoni
-tags:
-  - walkthrough
-  - architecture
-  - specifications
-  - okf
-  - hermes-agent
-  - tauri-v2
----
-
 # Initial Architecture, Specifications & Design Walkthrough
 
 ## 1. Overview & Context
@@ -62,16 +43,16 @@ The interface implements a strictly responsive layout matrix across Desktop (Win
 - **Mobile (`< 768px`):** Slide-in **Navigation Drawer** for sidebar, swipeable **Bottom Sheets** for HITL confirmations and settings, dynamic viewport height (`100dvh`) to prevent layout breakage on virtual keyboard display, and minimum 44x44px touch targets.
 
 ### High-Fidelity Design Mockups
-- **Desktop Concept:** [hermes-chat-desktop-mockup.jpg](../assets/mockups/hermes-chat-desktop-mockup.jpg)  
-  ![Desktop Mockup](../assets/mockups/hermes-chat-desktop-mockup.jpg)
-- **Mobile Concept (Android):** [hermes-chat-mobile-mockup.jpg](../assets/mockups/hermes-chat-mobile-mockup.jpg)  
-  ![Mobile Mockup](../assets/mockups/hermes-chat-mobile-mockup.jpg)
+- **Desktop Concept:** [hermes-chat-desktop-mockup.jpg](https://github.com/cfassoni/hermes-chat-app/blob/main/documentation/assets/mockups/hermes-chat-desktop-mockup.jpg)  
+  ![Desktop Mockup](https://raw.githubusercontent.com/cfassoni/hermes-chat-app/main/documentation/assets/mockups/hermes-chat-desktop-mockup.jpg)
+- **Mobile Concept (Android):** [hermes-chat-mobile-mockup.jpg](https://github.com/cfassoni/hermes-chat-app/blob/main/documentation/assets/mockups/hermes-chat-mobile-mockup.jpg)  
+  ![Mobile Mockup](https://raw.githubusercontent.com/cfassoni/hermes-chat-app/main/documentation/assets/mockups/hermes-chat-mobile-mockup.jpg)
 
 ---
 
 ## 4. Google OKF Knowledge Graph Structure
 
-The knowledge base was decomposed into atomic concepts, categorized in [`documentation/index.md`](../Home.md) and audited in [`documentation/log.md`](../log.md):
+The knowledge base was decomposed into atomic concepts, categorized in [`documentation/index.md`](Home) and audited in [`documentation/log.md`](log):
 
 ```
 documentation/

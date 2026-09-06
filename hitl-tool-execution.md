@@ -1,21 +1,3 @@
----
-id: spec-hitl-tool-execution
-title: Split-Runtime Human-In-The-Loop (HITL) Tool Execution
-type: specification
-version: 0.1.0
-status: active
-last_updated: 2026-09-06
-authors:
-  - Antigravity Pair Programmer
-  - Celso Fassoni
-tags:
-  - specification
-  - hitl
-  - security
-  - tools
-  - rust
----
-
 # Split-Runtime Human-In-The-Loop (HITL) Tool Execution
 
 ## Overview
@@ -54,7 +36,7 @@ sequenceDiagram
 1. **Scoped Working Directory (`cwd`):** Tools execute in the workspace's configured directory or the isolated app sandbox (`%APPDATA%/hermes-chat-app/workspaces/<project-id>/`).
 2. **Granular Session Scope:** "Always Allow in Session" grants authorization **only** to that exact command string and arguments, preventing silent escalation to other commands.
 3. **Execution Timeout:** Non-interactive execution is enforced with a configurable 30-second default timeout and an interactive `[Abort / Cancel]` button in the UI.
-4. **Audit Trail:** Every invocation (authorized, denied, timed out) is permanently recorded in [`tool_audit_log`](../architecture/data-model.md).
+4. **Audit Trail:** Every invocation (authorized, denied, timed out) is permanently recorded in [`tool_audit_log`](data-model).
 
 ## Supported Tools Matrix by Platform
 | Tool Identifier | Description | Windows | Android | Web |
@@ -66,6 +48,6 @@ sequenceDiagram
 | `get_system_info` | OS, CPU, Memory, Architecture | Full | Device Info API | Navigator API |
 
 ## Related Concepts
-- [System Topology](../architecture/system-topology.md)
-- [Data Model](../architecture/data-model.md)
-- [Notification Engine](notification-engine.md)
+- [System Topology](system-topology)
+- [Data Model](data-model)
+- [Notification Engine](notification-engine)

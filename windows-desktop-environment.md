@@ -1,22 +1,3 @@
----
-id: spec-windows-desktop-environment
-title: Windows Desktop Environment & Runtime Integration
-type: specification
-version: 0.1.0
-status: active
-last_updated: 2026-09-06
-authors:
-  - Antigravity Pair Programmer
-  - Celso Fassoni
-tags:
-  - windows
-  - tauri-v2
-  - webview2
-  - runtime
-  - networking
-  - dwm
----
-
 # Windows Desktop Environment & Runtime Integration
 
 This specification formalizes the native Windows 11 / Windows 10 runtime architecture, networking configurations, and window lifecycle requirements for the **Hermes Chat App**.
@@ -76,7 +57,7 @@ if let Some(window) = app.get_webview_window("main") {
 
 ## 5. Related Concepts & References
 
-- [System Topology Architecture](../architecture/system-topology.md)
-- [Data Model & SQLite Persistence](../architecture/data-model.md)
+- [System Topology Architecture](system-topology)
+- [Data Model & SQLite Persistence](data-model)
 - [Tauri Windows Troubleshooting Skill](https://github.com/cfassoni/hermes-chat-app/blob/main/.agents/skills/tauri-windows-troubleshooting/SKILL.md)
-- [Phase 2.1 SQLite Persistence Walkthrough](../walkthroughs/phase-2-sqlite-persistence-walkthrough.md)
+- [Phase 2.1 SQLite Persistence Walkthrough](phase-2-sqlite-persistence-walkthrough)

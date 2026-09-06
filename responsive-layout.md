@@ -1,21 +1,3 @@
----
-id: spec-responsive-layout
-title: Responsive Layout Matrix & Visual Design System
-type: specification
-version: 0.1.0
-status: active
-last_updated: 2026-09-06
-authors:
-  - Antigravity Pair Programmer
-  - Celso Fassoni
-tags:
-  - specification
-  - ui-ux
-  - responsive
-  - tailwind
-  - mockups
----
-
 # Responsive Layout Matrix & Visual Design System
 
 ## Overview
@@ -67,11 +49,11 @@ The application adheres to a strict responsive, multiplatform design system buil
 - Collapsible mini-rail navigation with icon-only mode.
 
 ## Visual Design Mockups
-- **Desktop Concept:** [hermes-chat-desktop-mockup.jpg](../assets/mockups/hermes-chat-desktop-mockup.jpg)  
-  ![Desktop Mockup](../assets/mockups/hermes-chat-desktop-mockup.jpg)
-- **Mobile Concept:** [hermes-chat-mobile-mockup.jpg](../assets/mockups/hermes-chat-mobile-mockup.jpg)  
-  ![Mobile Mockup](../assets/mockups/hermes-chat-mobile-mockup.jpg)
+- **Desktop Concept:** [hermes-chat-desktop-mockup.jpg](https://github.com/cfassoni/hermes-chat-app/blob/main/documentation/assets/mockups/hermes-chat-desktop-mockup.jpg)  
+  ![Desktop Mockup](https://raw.githubusercontent.com/cfassoni/hermes-chat-app/main/documentation/assets/mockups/hermes-chat-desktop-mockup.jpg)
+- **Mobile Concept:** [hermes-chat-mobile-mockup.jpg](https://github.com/cfassoni/hermes-chat-app/blob/main/documentation/assets/mockups/hermes-chat-mobile-mockup.jpg)  
+  ![Mobile Mockup](https://raw.githubusercontent.com/cfassoni/hermes-chat-app/main/documentation/assets/mockups/hermes-chat-mobile-mockup.jpg)
 
 ## Related Concepts
-- [System Topology](../architecture/system-topology.md)
-- [Multimodal Audio Pipeline](multimodal-audio-pipeline.md)
+- [System Topology](system-topology)
+- [Multimodal Audio Pipeline](multimodal-audio-pipeline)

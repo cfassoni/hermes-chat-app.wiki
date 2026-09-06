@@ -1,21 +1,3 @@
----
-id: arch-data-model
-title: SQLite Database Schema & Persistence Model
-type: concept
-version: 0.1.0
-status: active
-last_updated: 2026-09-06
-authors:
-  - Antigravity Pair Programmer
-  - Celso Fassoni
-tags:
-  - architecture
-  - sqlite
-  - database
-  - data-model
-  - persistence
----
-
 # SQLite Database Schema & Persistence Model
 
 ## Overview
@@ -113,6 +95,6 @@ Manages endpoints for different Hermes instances, API keys (via OS credential ma
 Immutable audit log recording every tool invocation requested by Hermes, the parameters, the user's HITL response (`authorized` or `denied`), and the exit code.
 
 ## Related Concepts
-- [System Topology](system-topology.md)
-- [HITL Tool Execution](../specs/hitl-tool-execution.md)
-- [Multimodal Audio Pipeline](../specs/multimodal-audio-pipeline.md)
+- [System Topology](system-topology)
+- [HITL Tool Execution](hitl-tool-execution)
+- [Multimodal Audio Pipeline](multimodal-audio-pipeline)

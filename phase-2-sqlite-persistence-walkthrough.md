@@ -1,23 +1,3 @@
----
-id: walkthrough-phase-2-sqlite-persistence
-title: Phase 2.1 SQLite Persistence & Storage Layer Walkthrough
-type: walkthrough
-version: 0.1.0
-status: active
-last_updated: 2026-09-06
-authors:
-  - Antigravity Pair Programmer
-  - Celso Fassoni
-tags:
-  - walkthrough
-  - sqlite
-  - rusqlite
-  - persistence
-  - tauri-v2
-  - storage-adapter
-  - okf
----
-
 # Phase 2.1 SQLite Persistence & Storage Layer Walkthrough
 
 ## 1. Overview & Objectives
@@ -36,7 +16,7 @@ The primary objective was transforming the application from an ephemeral UI into
 - **In-Memory Testing:** Implemented `Database::in_memory()` allowing comprehensive, deterministic unit testing in memory without touching disk.
 
 ### 2.2 Schema & Migrations (`src-tauri/src/db/schema.rs`)
-Conforms strictly to the data model defined in [`documentation/architecture/data-model.md`](../architecture/data-model.md):
+Conforms strictly to the data model defined in [`documentation/architecture/data-model.md`](data-model):
 - **`workspaces`**: Organizes projects, custom system prompts, and scoped working directory (`scoped_cwd`).
 - **`sessions`**: Conversational threads tied to workspaces with model configuration and pinned state. Foreign key cascade enabled (`ON DELETE CASCADE`).
 - **`messages`**: Multi-turn dialogue history storing role, visible content, Hermes `<thought>` reasoning text, token usage metadata, and creation timestamps.
@@ -160,7 +140,7 @@ dist/assets/index-DLOjs9q7.js   215.14 kB │ gzip: 66.64 kB
 During local verification on Windows 11:
 - **Loopback DNS Resolution:** Fixed IPv6 resolution timeout by strictly binding Vite and Tauri to IPv4 (`127.0.0.1:1420`).
 - **DWM Z-Order Governance:** Eliminated the `set_always_on_top` cycling anti-pattern in `src-tauri/src/lib.rs` which caused the Windows Desktop Window Manager to immediately demote the window behind active terminals, ensuring stable and immediate window presentation upon running `npm run tauri dev`.
-- **Knowledge Capture:** Formalized this pattern in [`.agents/skills/tauri-windows-troubleshooting/SKILL.md`](https://github.com/cfassoni/hermes-chat-app/blob/main/.agents/skills/tauri-windows-troubleshooting/SKILL.md) and [`documentation/specs/windows-desktop-environment.md`](../specs/windows-desktop-environment.md).
+- **Knowledge Capture:** Formalized this pattern in [`.agents/skills/tauri-windows-troubleshooting/SKILL.md`](https://github.com/cfassoni/hermes-chat-app/blob/main/.agents/skills/tauri-windows-troubleshooting/SKILL.md) and [`documentation/specs/windows-desktop-environment.md`](windows-desktop-environment).
 
 ---
 
@@ -168,7 +148,7 @@ During local verification on Windows 11:
 
 - [x] Dedicated branch `feat/sqlite-persistence` created and active.
 - [x] Rust backend configured with `rusqlite` (bundled), `uuid`, and `chrono`.
-- [x] SQLite schema created conforming to [`documentation/architecture/data-model.md`](../architecture/data-model.md) with foreign keys and cascade deletion.
+- [x] SQLite schema created conforming to [`documentation/architecture/data-model.md`](data-model) with foreign keys and cascade deletion.
 - [x] Tauri IPC commands implemented and registered for workspaces, sessions, messages, profiles, and audit log.
 - [x] Polymorphic `StorageAdapter` pattern implemented with `TauriStorageAdapter` and `WebStorageAdapter`.
 - [x] `src/App.tsx` hydrated from active storage adapter on mount with session creation and message saving.
@@ -182,4 +162,4 @@ During local verification on Windows 11:
 
 - **User Staging & Commit:** Review `git status` and await explicit user command to commit `feat: implement local SQLite persistence layer and storage adapters`.
 - **Phase 2.2 Implementation:**
-  - Implement Hermes SSE streaming protocol client with real-time `<thought>` reasoning token parser matching [`documentation/specs/sse-streaming-protocol.md`](../specs/sse-streaming-protocol.md).
+  - Implement Hermes SSE streaming protocol client with real-time `<thought>` reasoning token parser matching [`documentation/specs/sse-streaming-protocol.md`](sse-streaming-protocol).

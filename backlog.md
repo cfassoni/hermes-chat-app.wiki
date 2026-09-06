@@ -1,21 +1,3 @@
----
-id: okf-backlog-roadmap
-title: Hermes Chat App - Product Backlog & Engineering Roadmap
-type: catalog
-version: 1.0.0
-status: active
-last_updated: 2026-09-06
-authors:
-  - Antigravity Pair Programmer
-  - Celso Fassoni
-tags:
-  - backlog
-  - roadmap
-  - agile
-  - deliveries
-  - personas
----
-
 # Product Backlog & Engineering Roadmap
 
 This document serves as the single centralized source of truth for all deliverables, phases, acceptance criteria (DoD), and multi-agent persona ownership for the **Hermes Chat App**.
@@ -46,7 +28,7 @@ Each backlog item follows the collaborative lifecycle defined in [`AGENTS.md`](h
   - [x] React 19 + TypeScript + Vite + Tailwind CSS frontend shell.
   - [x] Baseline testing infrastructure (`npm run test` Vitest, `cargo test`).
   - [x] Google OKF documentation baseline and personas framework.
-* **Verification:** Walkthrough documented in [`documentation/walkthroughs/phase-1-scaffolding-walkthrough.md`](walkthroughs/phase-1-scaffolding-walkthrough.md).
+* **Verification:** Walkthrough documented in [`documentation/walkthroughs/phase-1-scaffolding-walkthrough.md`](phase-1-scaffolding-walkthrough).
 
 ---
 
@@ -60,7 +42,7 @@ Each backlog item follows the collaborative lifecycle defined in [`AGENTS.md`](h
   - [x] Polymorphic frontend `StorageAdapter` (`TauriStorageAdapter` + `WebStorageAdapter`).
   - [x] Asynchronous UI hydration in `src/App.tsx`.
   - [x] Windows 11 debug mode fixes (IPv4 loopback `127.0.0.1` and DWM Z-order stabilization).
-* **Verification:** Walkthrough documented in [`documentation/walkthroughs/phase-2-sqlite-persistence-walkthrough.md`](walkthroughs/phase-2-sqlite-persistence-walkthrough.md).
+* **Verification:** Walkthrough documented in [`documentation/walkthroughs/phase-2-sqlite-persistence-walkthrough.md`](phase-2-sqlite-persistence-walkthrough).
 
 ---
 
@@ -72,14 +54,14 @@ Each backlog item follows the collaborative lifecycle defined in [`AGENTS.md`](h
   - [x] GitHub Actions workflow (`.github/workflows/publish-wiki.yml`) publishing on push to `main` and on `workflow_dispatch`.
   - [x] Pruning of obsolete files and empty directories in target wiki repo while preserving `.git/`.
   - [x] Automated Vitest test suite (`src/tests/sync-wiki.test.ts`) covering dry-run, live sync, link transforms, and pruning.
-* **Verification:** Walkthrough documented in [`documentation/walkthroughs/wiki-sync-pipeline-walkthrough.md`](walkthroughs/wiki-sync-pipeline-walkthrough.md).
+* **Verification:** Walkthrough documented in [`documentation/walkthroughs/wiki-sync-pipeline-walkthrough.md`](wiki-sync-pipeline-walkthrough).
 
 ---
 
 ### Phase 2.2: Hermes SSE Streaming Protocol & Real-time Reasoning Parser
 * **Status:** `READY FOR IMPLEMENTATION` (Next Immediate Epic)
 * **Lead Persona:** Coder / QA Engineer
-* **Specification:** [`documentation/specs/sse-streaming-protocol.md`](specs/sse-streaming-protocol.md)
+* **Specification:** [`documentation/specs/sse-streaming-protocol.md`](sse-streaming-protocol)
 * **Deliverables:**
   - [ ] **SSE Client Engine:** HTTP streaming connection to `/v1/chat/completions` supporting Server-Sent Events with Bearer token authentication.
   - [ ] **Incremental Reasoning Parser:** Real-time stream chunk parser identifying `<thought>` opening and `</thought>` closing tags across chunk boundaries.
@@ -95,7 +77,7 @@ Each backlog item follows the collaborative lifecycle defined in [`AGENTS.md`](h
 ### Phase 2.3: Split-Runtime Human-In-The-Loop (HITL) Tool Execution
 * **Status:** `PENDING`
 * **Lead Persona:** Security Gatekeeper / Coder
-* **Specification:** [`documentation/specs/hitl-tool-execution.md`](specs/hitl-tool-execution.md)
+* **Specification:** [`documentation/specs/hitl-tool-execution.md`](hitl-tool-execution)
 * **Deliverables:**
   - [ ] **Tool Call Interceptor:** Parser for Hermes tool call events (`terminal`, `file_edit`, `read_file`, `web_search`).
   - [ ] **HITL Authorization Modal:** UI prompt detailing command payload, target file diff, and scoped CWD with `Authorize` / `Reject` buttons.
@@ -110,7 +92,7 @@ Each backlog item follows the collaborative lifecycle defined in [`AGENTS.md`](h
 ### Phase 2.4: Multimodal Ingestion & Bidirectional Audio Pipeline
 * **Status:** `PENDING`
 * **Lead Persona:** Coder / QA Engineer
-* **Specification:** [`documentation/specs/multimodal-audio-pipeline.md`](specs/multimodal-audio-pipeline.md)
+* **Specification:** [`documentation/specs/multimodal-audio-pipeline.md`](multimodal-audio-pipeline)
 * **Deliverables:**
   - [ ] **Attachment Handler:** Drag-and-drop / file picker copying media to internal sandbox and converting to base64 data URIs.
   - [ ] **Audio Capture Engine:** Browser/Tauri `MediaRecorder` capturing WebM/Opus audio with 16kHz sampling.
@@ -124,7 +106,7 @@ Each backlog item follows the collaborative lifecycle defined in [`AGENTS.md`](h
 ### Phase 3: Android Native Target & Cross-Platform Notifications
 * **Status:** `PENDING`
 * **Lead Persona:** Architect / Coder
-* **Specifications:** [`documentation/specs/notification-engine.md`](specs/notification-engine.md) & [`documentation/specs/responsive-layout.md`](specs/responsive-layout.md)
+* **Specifications:** [`documentation/specs/notification-engine.md`](notification-engine) & [`documentation/specs/responsive-layout.md`](responsive-layout)
 * **Deliverables:**
   - [ ] **Android Build Harness:** Tauri v2 Android toolchain (Cargo NDK + Gradle) generating debug/release APKs.
   - [ ] **Mobile Responsive Layout:** Bottom-sheet navigation drawer and mobile viewport optimization.

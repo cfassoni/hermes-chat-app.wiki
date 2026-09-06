@@ -1,20 +1,3 @@
----
-id: spec-notification-engine
-title: Cross-Platform Native Notification Engine
-type: specification
-version: 0.1.0
-status: active
-last_updated: 2026-09-06
-authors:
-  - Antigravity Pair Programmer
-  - Celso Fassoni
-tags:
-  - specification
-  - notifications
-  - background
-  - cron
----
-
 # Cross-Platform Native Notification Engine
 
 ## Overview
@@ -34,5 +17,5 @@ The notification engine ensures the user remains informed of critical agent even
 | **Hermes Cron / Alarm** | High | *"Scheduled task alert: `{task_summary}`"* | Opens conversation linked to scheduled event |
 
 ## Related Concepts
-- [HITL Tool Execution](hitl-tool-execution.md)
-- [System Topology](../architecture/system-topology.md)
+- [HITL Tool Execution](hitl-tool-execution)
+- [System Topology](system-topology)

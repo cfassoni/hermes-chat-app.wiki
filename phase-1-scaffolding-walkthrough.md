@@ -1,23 +1,3 @@
----
-id: walkthrough-phase-1-scaffolding
-title: Phase 1 Scaffolding & Multiplatform Baseline Walkthrough
-type: walkthrough
-version: 0.1.0
-status: active
-last_updated: 2026-09-06
-authors:
-  - Antigravity Pair Programmer
-  - Celso Fassoni
-tags:
-  - walkthrough
-  - scaffolding
-  - tauri-v2
-  - react-19
-  - vitest
-  - cargo
-  - okf
----
-
 # Phase 1 Scaffolding & Multiplatform Baseline Walkthrough
 
 ## 1. Overview & Objectives
@@ -40,12 +20,12 @@ In this milestone, the multiplatform runtime skeleton was constructed from scrat
 ### 2.2 Presentation Layer: React 19 + TypeScript + Tailwind CSS (`src/`)
 - **React 19 & Strict TypeScript:** Initialized with JSX compiler `react-jsx` and path alias `@/*`.
 - **Tailwind CSS Integration:** Configured via `@tailwindcss/vite` with dark theme styling and custom scrollbars.
-- **Responsive Layout Baseline:** Built `src/App.tsx` implementing the layout matrix specified in [responsive-layout.md](../specs/responsive-layout.md):
+- **Responsive Layout Baseline:** Built `src/App.tsx` implementing the layout matrix specified in [responsive-layout.md](responsive-layout):
   - Collapsible sidebar with workspaces and session list (`Ctrl+B` keyboard toggle).
   - Status header displaying active model (`hermes-3-llama-3.1-8b`) and runtime badge (`Tauri v2`).
   - Chat timeline with sample messages and collapsible `<thought>` reasoning accordion.
   - Docked input bar with attachment button, push-to-toggle voice recording button, HITL tool indicator, and send button.
-- **Domain Type Definitions:** Declared domain interfaces (`src/types/index.ts`) matching [data-model.md](../architecture/data-model.md).
+- **Domain Type Definitions:** Declared domain interfaces (`src/types/index.ts`) matching [data-model.md](data-model).
 
 ### 2.3 Automated Testing Infrastructure
 - **Frontend Test Suite:** Configured **Vitest** (`vitest run`) with `@testing-library/react`, `@testing-library/jest-dom`, and `jsdom`.
@@ -155,7 +135,7 @@ Finished `dev` profile [unoptimized + debuginfo] target(s) in 49.64s (Exit Code 
 ## 5. Definition of Done Checklist
 
 - [x] Dedicated branch `feat/project-scaffolding` created and active.
-- [x] [SPEC-001](specs/spec-001-hermes-chat-core.md) transitioned to `status: active`.
+- [x] [SPEC-001](spec-001-hermes-chat-core) transitioned to `status: active`.
 - [x] React 19 + TypeScript + Vite + Tailwind CSS project initialized and building cleanly.
 - [x] Tauri v2 Rust host initialized with capabilities, icons, and IPC baseline.
 - [x] Responsive layout shell and domain models implemented matching design mockups.
@@ -168,5 +148,5 @@ Finished `dev` profile [unoptimized + debuginfo] target(s) in 49.64s (Exit Code 
 
 - **User Staging & Commit:** Review `git status` and await explicit user command to commit `feat: scaffold Tauri v2 and React 19 multiplatform baseline`.
 - **Phase 2 Implementation:**
-  1. Implement local SQLite persistence layer via `rusqlite` / `tauri-plugin-sql` matching [data-model.md](../architecture/data-model.md).
-  2. Implement Hermes SSE streaming protocol client with reasoning `<thought>` parser matching [sse-streaming-protocol.md](../specs/sse-streaming-protocol.md).
+  1. Implement local SQLite persistence layer via `rusqlite` / `tauri-plugin-sql` matching [data-model.md](data-model).
+  2. Implement Hermes SSE streaming protocol client with reasoning `<thought>` parser matching [sse-streaming-protocol.md](sse-streaming-protocol).

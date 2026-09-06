@@ -1,23 +1,3 @@
----
-id: walkthrough-multi-agent-personas
-title: Multi-Agent Personas Architecture Walkthrough
-type: walkthrough
-version: 1.0.0
-status: active
-last_updated: 2026-09-06
-authors:
-  - Antigravity Pair Programmer
-  - Celso Fassoni
-tags:
-  - walkthrough
-  - multi-agent
-  - personas
-  - governance
-  - okf
-  - antigravity
-  - claude-code
----
-
 # Multi-Agent Personas Architecture Walkthrough
 
 ## 1. Overview & Context
@@ -56,9 +36,9 @@ As the project scales across complex architectural layers (SSE streaming, human-
 * **[`README.md`](https://github.com/cfassoni/hermes-chat-app/blob/main/.agents/personas/README.md)**: Comprehensive persona catalog and tool interoperability runbook.
 
 ### Architectural Documentation (`documentation/`)
-* **[`architecture/multi-agent-personas.md`](../architecture/multi-agent-personas.md)**: Full OKF architectural concept detailing collaboration topology, lifecycle handoffs, and cross-tool integration.
-* **[`index.md`](../Home.md)**: Updated catalog root (bumped to v0.3.0) registering the new architectural concept and persona directory.
-* **[`log.md`](../log.md)**: Audit log entry recording the milestone additions and governance clarifications.
+* **[`architecture/multi-agent-personas.md`](multi-agent-personas)**: Full OKF architectural concept detailing collaboration topology, lifecycle handoffs, and cross-tool integration.
+* **[`index.md`](Home)**: Updated catalog root (bumped to v0.3.0) registering the new architectural concept and persona directory.
+* **[`log.md`](log)**: Audit log entry recording the milestone additions and governance clarifications.
 
 ### Project Governance Rules
 * **[`AGENTS.md`](https://github.com/cfassoni/hermes-chat-app/blob/main/AGENTS.md)**: Added Section 9 detailing subagent delegation and Antigravity invocation mechanics.
@@ -77,4 +57,4 @@ As the project scales across complex architectural layers (SSE streaming, human-
 ## 5. Next Steps
 
 1. **User Review & Branch Merging:** Present the staged branch changes to the user for commit and PR instructions.
-2. **Implementation Phase:** Utilize the newly established persona workflow (Architect $\rightarrow$ QA $\rightarrow$ Coder) to begin implementing the core Hermes client runtime according to [SPEC-001](../specs/spec-001-hermes-chat-core.md).
+2. **Implementation Phase:** Utilize the newly established persona workflow (Architect $\rightarrow$ QA $\rightarrow$ Coder) to begin implementing the core Hermes client runtime according to [SPEC-001](spec-001-hermes-chat-core).

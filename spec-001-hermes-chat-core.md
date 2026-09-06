@@ -1,22 +1,3 @@
----
-id: spec-001-hermes-chat-core
-title: Master Specification & Architectural RFC for Hermes Chat App
-type: specification
-version: 1.0.0
-status: active
-created_at: 2026-09-06
-last_updated: 2026-09-06
-authors:
-  - Antigravity Pair Programmer
-  - Celso Fassoni
-tags:
-  - hermes-agent
-  - rfc
-  - master-spec
-  - tauri-v2
-  - okf
----
-
 # SPEC-001: Master Specification & Architectural RFC for Hermes Chat App
 
 ## 1. Executive Summary
@@ -46,14 +27,14 @@ graph TD
 ```
 
 ### Atomic Concept Documents:
-1. **[System Topology & Multiplatform Architecture](../architecture/system-topology.md):** Hybrid Tauri v2 (Rust) + React 19 + TypeScript + Vite stack.
-2. **[Database Schema & Persistence Model](../architecture/data-model.md):** Local SQLite schema for workspaces, sessions, messages, media, profiles, and audit log.
-3. **[Hermes SSE Streaming Protocol](../specs/sse-streaming-protocol.md):** Real-time token streaming, `<thought>` block handling, progress events, and network resilience.
-4. **[Split-Runtime HITL Tool Execution](../specs/hitl-tool-execution.md):** Human-in-the-Loop security gate, scoped CWD, 30s timeouts, and tools matrix.
-5. **[Multimodal & Bidirectional Audio Pipeline](../specs/multimodal-audio-pipeline.md):** Sandboxed media copying, size limits, and Push-to-Toggle voice recording with visualizer.
-6. **[Responsive Layout Matrix & Visual Mockups](../specs/responsive-layout.md):** Adaptive Desktop (Windows/Web) and Mobile (Android) drawer/bottom-sheet strategy with visual mockups.
-7. **[Cross-Platform Notification Engine](../specs/notification-engine.md):** Windows Action Center, Android System Notifications, and Hermes Cron alarm support.
-8. **[Quality Assurance & Testing Strategy](../testing/quality-and-testing-strategy.md):** Automated Vitest unit tests, Rust cargo tests, mock Hermes SSE server, and Definition of Done.
+1. **[System Topology & Multiplatform Architecture](system-topology):** Hybrid Tauri v2 (Rust) + React 19 + TypeScript + Vite stack.
+2. **[Database Schema & Persistence Model](data-model):** Local SQLite schema for workspaces, sessions, messages, media, profiles, and audit log.
+3. **[Hermes SSE Streaming Protocol](sse-streaming-protocol):** Real-time token streaming, `<thought>` block handling, progress events, and network resilience.
+4. **[Split-Runtime HITL Tool Execution](hitl-tool-execution):** Human-in-the-Loop security gate, scoped CWD, 30s timeouts, and tools matrix.
+5. **[Multimodal & Bidirectional Audio Pipeline](multimodal-audio-pipeline):** Sandboxed media copying, size limits, and Push-to-Toggle voice recording with visualizer.
+6. **[Responsive Layout Matrix & Visual Mockups](responsive-layout):** Adaptive Desktop (Windows/Web) and Mobile (Android) drawer/bottom-sheet strategy with visual mockups.
+7. **[Cross-Platform Notification Engine](notification-engine):** Windows Action Center, Android System Notifications, and Hermes Cron alarm support.
+8. **[Quality Assurance & Testing Strategy](quality-and-testing-strategy):** Automated Vitest unit tests, Rust cargo tests, mock Hermes SSE server, and Definition of Done.
 
 ---
 

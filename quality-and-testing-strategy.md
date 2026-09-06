@@ -1,21 +1,3 @@
----
-id: test-quality-strategy
-title: Quality Assurance & Testing Strategy
-type: specification
-version: 0.1.0
-status: active
-last_updated: 2026-09-06
-authors:
-  - Antigravity Pair Programmer
-  - Celso Fassoni
-tags:
-  - testing
-  - quality
-  - vitest
-  - cargo-test
-  - criteria
----
-
 # Quality Assurance & Testing Strategy
 
 ## Overview
@@ -48,6 +30,6 @@ A feature or phase is considered complete only when:
 4. [ ] Documentation updated to reflect changes in compliance with Google OKF.
 
 ## Related Concepts
-- [System Topology](../architecture/system-topology.md)
-- [SSE Streaming Protocol](../specs/sse-streaming-protocol.md)
-- [HITL Tool Execution](../specs/hitl-tool-execution.md)
+- [System Topology](system-topology)
+- [SSE Streaming Protocol](sse-streaming-protocol)
+- [HITL Tool Execution](hitl-tool-execution)

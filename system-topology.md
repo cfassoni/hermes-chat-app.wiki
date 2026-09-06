@@ -1,21 +1,3 @@
----
-id: arch-system-topology
-title: System Topology & Multiplatform Architecture
-type: concept
-version: 0.1.0
-status: active
-last_updated: 2026-09-06
-authors:
-  - Antigravity Pair Programmer
-  - Celso Fassoni
-tags:
-  - architecture
-  - tauri-v2
-  - rust
-  - react
-  - multiplatform
----
-
 # System Topology & Multiplatform Architecture
 
 ## Overview
@@ -68,6 +50,6 @@ graph TD
 - Emits Server-Sent Events (SSE) including text deltas, reasoning blocks, and tool calls.
 
 ## Related Concepts
-- [Data Model](data-model.md)
-- [SSE Streaming Protocol](../specs/sse-streaming-protocol.md)
-- [HITL Tool Execution](../specs/hitl-tool-execution.md)
+- [Data Model](data-model)
+- [SSE Streaming Protocol](sse-streaming-protocol)
+- [HITL Tool Execution](hitl-tool-execution)

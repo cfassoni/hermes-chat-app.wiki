@@ -1,30 +1,10 @@
----
-id: walkthrough-wiki-sync-pipeline
-title: GitHub Wiki Automated Documentation Sync Pipeline Walkthrough
-type: walkthrough
-version: 1.0.0
-status: active
-last_updated: 2026-09-06
-authors:
-  - Antigravity Pair Programmer
-  - Celso Fassoni
-tags:
-  - walkthrough
-  - wiki
-  - documentation
-  - ci-cd
-  - github-actions
-  - automation
-  - okf
----
-
 # GitHub Wiki Automated Documentation Sync Pipeline Walkthrough
 
 ## 1. Overview & Objectives
 
 This walkthrough documents the design, implementation, and automated testing of the **Continuous GitHub Wiki Documentation Synchronization Pipeline** for the **Hermes Chat App**.
 
-The primary objective was establishing an automated, continuous delivery mechanism that publishes the entire repository documentation knowledge base ([`documentation/`](../Home.md), structured under Google's Open Knowledge Format) directly to the GitHub repository's Wiki (`https://github.com/cfassoni/hermes-chat-app/wiki`) upon Pull Request approval and merge into the `main` branch, as well as on-demand via manual workflow dispatch.
+The primary objective was establishing an automated, continuous delivery mechanism that publishes the entire repository documentation knowledge base ([`documentation/`](Home), structured under Google's Open Knowledge Format) directly to the GitHub repository's Wiki (`https://github.com/cfassoni/hermes-chat-app/wiki`) upon Pull Request approval and merge into the `main` branch, as well as on-demand via manual workflow dispatch.
 
 ---
 
@@ -77,7 +57,13 @@ In accordance with [`.agents/personas/README.md`](https://github.com/cfassoni/he
   - Ignores code block contents (fenced with ```` ``` ````) to avoid corrupting code snippets or regex strings.
 - **Target Pruning with `.git` Preservation**: Prunes obsolete files or empty directories from the cloned wiki repository without disturbing `.git/` tracking metadata.
 
-### 3.2 GitHub Actions Workflow (`.github/workflows/publish-wiki.yml`)
+### 3.2 GitHub Wiki (Gollum Engine) Native Rendering Optimization
+- **Root Flattening:** GitHub Wiki (Gollum) treats files located inside subdirectories as raw downloadable assets or raw text rather than rendering them in the Wiki layout. The synchronizer now flattens all markdown documents directly to the wiki root (e.g., `specs/spec-001-hermes-chat-core.md` -> `spec-001-hermes-chat-core.md`).
+- **YAML Frontmatter Stripping:** Gollum does not hide or parse OKF YAML frontmatter, displaying raw YAML text at the top of pages. The synchronizer strips leading `---...---` blocks so pages immediately begin with the primary `# Title`.
+- **Clean Gollum Slugs:** Gollum navigates pages using extensionless slugs (e.g. `[Spec](https://github.com/cfassoni/hermes-chat-app/blob/main/documentation/walkthroughs/spec-001-hermes-chat-core)`). Markdown links containing `.md` or directory prefixes force raw file downloads. The synchronizer converts all internal links in documents and `_Sidebar.md` into clean slugs, preserving `#anchors`.
+- **Static Asset Raw URL Routing:** Asset links (images and media) are rewritten to absolute `raw.githubusercontent.com` URLs to ensure reliable rendering across all wiki pages without path resolution failure.
+
+### 3.3 GitHub Actions Workflow (`.github/workflows/publish-wiki.yml`)
 - **Triggers**:
   - `push` to branch `main` on changes to `documentation/**`, `.github/workflows/publish-wiki.yml`, or `scripts/sync-wiki.mjs`.
   - Manual dispatch via `workflow_dispatch`.
@@ -125,10 +111,10 @@ Test execution output (`npm test`):
 | [`scripts/sync-wiki.mjs`](https://github.com/cfassoni/hermes-chat-app/blob/main/scripts/sync-wiki.mjs) | Script | Native Node.js ES module for OKF to GitHub Wiki transformation. |
 | [`.github/workflows/publish-wiki.yml`](https://github.com/cfassoni/hermes-chat-app/blob/main/.github/workflows/publish-wiki.yml) | Workflow | GitHub Actions workflow publishing documentation on merge to `main`. |
 | [`src/tests/sync-wiki.test.ts`](https://github.com/cfassoni/hermes-chat-app/blob/main/src/tests/sync-wiki.test.ts) | Test Suite | Vitest unit tests verifying sync, parsing, link rewrites, and pruning. |
-| [`documentation/walkthroughs/wiki-sync-pipeline-walkthrough.md`](wiki-sync-pipeline-walkthrough.md) | Walkthrough | This OKF walkthrough document. |
-| [`documentation/backlog.md`](../backlog.md) | Backlog | Updated backlog with `INFRA-001` completion status. |
-| [`documentation/log.md`](../log.md) | Audit Log | Registered milestone changes and documentation additions. |
-| [`documentation/index.md`](../Home.md) | Catalog | Cataloged new walkthrough in central index. |
+| [`documentation/walkthroughs/wiki-sync-pipeline-walkthrough.md`](wiki-sync-pipeline-walkthrough) | Walkthrough | This OKF walkthrough document. |
+| [`documentation/backlog.md`](backlog) | Backlog | Updated backlog with `INFRA-001` completion status. |
+| [`documentation/log.md`](log) | Audit Log | Registered milestone changes and documentation additions. |
+| [`documentation/index.md`](Home) | Catalog | Cataloged new walkthrough in central index. |
 
 ---
 
@@ -139,4 +125,4 @@ With the documentation wiki sync pipeline complete:
 2. Await user confirmation for `git commit` and `git push`.
 3. Open Pull Request for `feat/wiki-sync-pipeline` merging into `main`.
 4. Upon PR merge, GitHub Actions will automatically execute the first production Wiki publish to `https://github.com/cfassoni/hermes-chat-app/wiki`.
-5. Proceed to **Phase 2.2: Hermes SSE Streaming Protocol & Real-time Reasoning Parser** ([`documentation/specs/sse-streaming-protocol.md`](../specs/sse-streaming-protocol.md)).
+5. Proceed to **Phase 2.2: Hermes SSE Streaming Protocol & Real-time Reasoning Parser** ([`documentation/specs/sse-streaming-protocol.md`](sse-streaming-protocol)).
